@@ -92,7 +92,7 @@ jd search "laptop" --page 3 --limit 50
 jd price "https://item.jd.com/100086924064.html"
 
 # Check if price dropped
-jd price "https://item.jd.com/1.0.100000.html" | grep -i "current"
+jd price "https://item.jd.com/1.0.200000.html" | grep -i "current"
 ```
 
 ### Authentication

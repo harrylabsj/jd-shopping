@@ -13,9 +13,9 @@
 - All data remains on user's local machine
 
 ## Local Storage Details
-- Session cookies: Stored in ~/.openclaw/data/jd/auth.db
-- Search cache: Stored in ~/.openclaw/data/jd/cache.db
-- Price history: Stored in ~/.openclaw/data/jd/history.db
+- Session cookies: Stored in ~/.openclaw/data/jd/cookies.json
+- Search cache: Stored in ~/.openclaw/data/jd/jd.db
+- Price history: Stored in ~/.openclaw/data/jd/jd.db
 - No cloud sync or remote storage
 
 ## Dependencies
