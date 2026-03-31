@@ -13,6 +13,15 @@ What makes this skill useful:
 - It helps the user judge whether paying more on JD is worth it.
 - It stops before payment, but can still do the heavy lifting up to order preview.
 
+## Commerce Matrix
+
+This skill is the trust-first JD node in the shopping matrix.
+
+Prefer nearby skills when the user's priority changes:
+- `taobao-competitor-analyzer` for direct same-item comparison against Taobao
+- `pdd-shopping` when the user wants the cheapest practical option
+- `tianmao` when flagship-brand trust matters more than JD self-operated convenience
+
 ## Capabilities
 
 ### v2.0 - Browser Automation Support
