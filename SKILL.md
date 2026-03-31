@@ -1,12 +1,17 @@
 ---
 name: jd-shopping
 version: 2.0.0
-description: Help users shop on JD.com with browser automation for search, reviews, price comparison, and cart operations. Supports logged-in workflows for personalized results while keeping checkout/payment for user control. Use when the user wants to buy on JD, compare products, read reviews, or needs shopping guidance.
+description: Help users decide whether JD.com is the right place to buy a product, then assist with browser automation for search, reviews, price comparison, coupons, and cart preparation. Use when the user wants to 买京东、查自营、看评论、比价、判断值不值得在京东下单、比较京东和其他平台差异, or needs a safer, faster, more trust-focused shopping workflow with payment kept under user control.
 ---
 
 # JD Shopping
 
 Help users shop on JD.com with expert guidance and optional browser automation.
+
+What makes this skill useful:
+- It is optimized for trust-first shopping, especially 京东自营 and faster fulfillment.
+- It helps the user judge whether paying more on JD is worth it.
+- It stops before payment, but can still do the heavy lifting up to order preview.
 
 ## Capabilities
 
