@@ -1,6 +1,6 @@
 {
   "name": "jd-shopping-skill",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "JD shopping agent for trust-first search, comparison, review analysis, SKU selection, cart preparation, and cart organization. The user logs in manually; the agent does not perform checkout settlement, final order confirmation, order submission, or payment.",
   "main": "SKILL.md",
   "keywords": [

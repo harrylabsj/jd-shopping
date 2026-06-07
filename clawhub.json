@@ -1,6 +1,6 @@
 {
   "name": "jd-shopping",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "京东购物助手 - 帮用户搜索、比价、读评论、选规格、加购物车、整理购物车和优惠信息；用户自己登录，agent 不结算、不确认订单、不支付",
   "keywords": [
     "jd",
