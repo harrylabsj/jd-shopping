@@ -1,20 +1,25 @@
 {
   "name": "jd-shopping-skill",
   "version": "2.0.0",
-  "description": "京东购物助手 Skill - 支持搜索、比价、看评论、加购物车，支付环节留给用户",
+  "description": "JD shopping agent for trust-first search, comparison, review analysis, SKU selection, cart preparation, and cart organization. The user logs in manually; the agent does not perform checkout settlement, final order confirmation, order submission, or payment.",
   "main": "SKILL.md",
   "keywords": [
     "jd",
     "jingdong",
-    "shopping",
-    "e-commerce",
+    "shopping-agent",
+    "shopping-decision",
+    "cart-preparation",
+    "price-compare",
+    "self-operated",
+    "buying-advice",
     "openclaw",
     "skill"
   ],
-  "author": "openclaw",
-  "license": "MIT",
+  "author": "harrylabsj",
+  "license": "MIT-0",
+  "homepage": "https://clawhub.ai/harrylabsj/jd-shopping",
   "repository": {
     "type": "git",
-    "url": "https://github.com/openclaw-community/jd-shopping.git"
+    "url": "https://github.com/harrylabsj/jd-shopping.git"
   }
 }

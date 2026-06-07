@@ -1,127 +1,147 @@
 # Browser Workflow Guide
 
-## Overview
+## Scope
 
-This skill supports browser automation for JD.com shopping with clear safety boundaries.
+This skill may use browser automation for JD.com research and cart preparation. It may operate inside a user-owned logged-in browser session after the user logs in manually, but it must stop at the product page or cart page before checkout settlement.
 
-## Supported Operations
+The agent never performs login, CAPTCHA, identity checks, checkout settlement, final order submission, order confirmation, payment, bank, wallet, installment, or payment-provider actions.
 
-| Operation | Login Required | Description |
-|-----------|----------------|-------------|
-| Search | No | Search products with filters |
-| View Product | No | Read specs, price, reviews |
-| Compare | No | Side-by-side comparison |
-| Add to Cart | Yes | Add selected item |
-| View Cart | Yes | Review cart contents |
-| Apply Coupons | Yes | Check and apply discounts |
-| Generate Order Preview | Yes | Calculate final price |
-| Payment | **Never** | User only |
+## Allowed Operations
 
-## Workflow Steps
+| Operation | Login Required | Allowed |
+|-----------|----------------|---------|
+| Search public result pages | No | Yes |
+| Open product pages | No | Yes |
+| Read specs, reviews, visible prices, seller badges, and delivery hints | No | Yes |
+| Compare candidates | No | Yes |
+| Select SKU/options | Sometimes | Yes, after confirmation |
+| Add confirmed item to cart | Yes | Yes, after confirmation |
+| Review cart contents | Yes | Yes |
+| Adjust quantity or remove wrong cart item | Yes | Yes, after confirmation |
+| Organize visible cart/product promotions | Yes | Yes, after confirmation |
+| Login, CAPTCHA, identity checks | Yes | No |
+| Address selection, invoice, checkout settlement, submit order, payment | Yes | No |
 
-### 1. Discovery (Public Pages)
+## Discovery
+
 ```javascript
-// Navigate to search
 browser.navigate("https://search.jd.com/Search?keyword=...")
 
-// Extract results
 snapshot.extract({
   title: ".p-name",
-  price: ".p-price .J_price",
+  price: ".p-price .J_price, .p-price",
   shop: ".p-shop",
-  rating: ".p-commit"
+  reviewCount: ".p-commit"
 })
 ```
 
-### 2. Product Detail
+If selectors fail, use visible text and page structure instead of inventing facts. JD page markup changes often; selector examples are hints, not guarantees.
+
+## Product Detail
+
 ```javascript
-// Open product page
 browser.navigate(productUrl)
 
-// Extract details
 snapshot.extract({
   title: ".sku-name",
-  price: ".price",
-  promotions: ".prom-words",
-  specs: "#detail .Ptable",
+  visiblePrice: ".price, .summary-price",
+  promotions: ".prom-words, .J-prom-wrap",
+  specs: "#detail .Ptable, .parameter2",
   reviews: ".comment-item"
 })
 ```
 
-### 3. Cart Operations (Login Required)
-```javascript
-// Add to cart
-browser.click("#InitCartUrl")
+Capture:
 
-// View cart
+- Product title and model
+- Selected SKU and variant
+- Visible public price
+- Seller name and seller badge
+- Review count and recurring review themes
+- Visible promotion or coupon notes
+- Delivery cue when visible
+
+## Cart Preparation
+
+Before changing cart state, ask for confirmation:
+
+```text
+我准备把这个规格加入购物车：{product} / {sku} / {visiblePrice}。确认继续吗？
+```
+
+After confirmation:
+
+```javascript
+browser.click(addToCartControl)
 browser.navigate("https://cart.jd.com/cart_index/")
 
-// Extract cart info
 snapshot.extract({
   items: ".item-list .item-item",
   subtotal: ".amount .sum",
-  coupons: ".coupon-list"
+  promos: ".promotion, .coupon, .cart-gift"
 })
 ```
 
-### 4. Order Preview (Login Required)
-```javascript
-// Proceed to checkout
-browser.click(".common-submit-btn")
+Cart preparation ends in the cart. Summarize what is ready and tell the user to complete checkout settlement, final confirmation, and payment manually.
 
-// Extract order summary
-snapshot.extract({
-  address: ".address-list .selected",
-  shipping: ".delivery-list .selected",
-  items: ".goods-list .goods-item",
-  coupons: ".coupon-item.selected",
-  total: ".summary-price .price"
-})
-```
+Do not click controls whose visible text means:
 
-## Safety Rules
+- 去结算
+- 结算
+- 提交订单
+- 确认订单
+- 确认下单
+- 立即购买
+- 立即支付
+- 支付
+- 白条支付
+- 银行卡
+- 钱包
 
-1. **Always announce** before browser actions
-2. **Stop at payment** - never proceed to payment
-3. **Ask before login** - get explicit consent
-4. **Show evidence** - snapshot key information
-5. **Handoff clearly** - tell user next manual steps
+## Stop Rules
 
-## Login Detection
+Stop browser automation and hand control to the user when any of these appears:
 
-```javascript
-// Check if logged in
-const isLoggedIn = await browser.evaluate(() => {
-  return !!document.querySelector('.user-name') || 
-         !!document.querySelector('.nickname')
-})
+- Login prompt, SMS verification, password field, CAPTCHA, or identity check
+- Address selection, invoice details, checkout settlement, final confirmation, submit order, payment, bank, wallet, installment, or payment-provider step
+- Any button or link whose visible text means checkout, settlement, final confirmation, order submission, or payment
+- A price, seller, SKU, or quantity mismatch that makes the cart uncertain
+- A coupon requires entering the checkout/settlement page to verify eligibility
 
-if (!isLoggedIn) {
-  // Prompt user to login
-}
-```
+When stopping, summarize the current state and say exactly what the user should verify manually.
 
-## Common Selectors
+## Privacy Handling
 
-| Element | Selector |
-|---------|----------|
-| Search box | `#key` |
-| Search button | `.button` |
-| Product title | `.p-name a` |
-| Price | `.p-price .J_price` |
-| Shop name | `.p-shop .J_im_icon` |
-| Add to cart | `#InitCartUrl` |
-| Cart count | `#J_cart_num` |
-| Coupon input | `.coupon-code-input` |
-| Address | `.address-list .selected` |
-| Submit order | `.common-submit-btn` |
+- Read only the fields needed for the shopping task.
+- Do not store cookies, credentials, account data, payment data, addresses, cart data, or order data outside the active browser session and conversation.
+- Redact phone numbers, full names, and full addresses in summaries by default.
+- If address or invoice details appear, stop and ask the user to handle that step manually.
+
+## Required Narration
+
+Before actions, say what is happening:
+
+- "我先看搜索结果。"
+- "我打开商品详情页核对型号、价格和店铺类型。"
+- "我读取评论里的重复问题。"
+- "我准备选择这个规格，先请你确认。"
+- "我准备加入购物车，先请你确认。"
+- "我打开购物车核对商品和数量。"
+
+Never say:
+
+- "我来帮你登录。"
+- "我来帮你结算。"
+- "我来帮你确认订单。"
+- "我来帮你支付。"
 
 ## Error Handling
 
 | Scenario | Action |
 |----------|--------|
-| CAPTCHA | Hand to user |
-| Login required | Ask user first |
-| Out of stock | Report and suggest alternatives |
-| Price changed | Alert user before proceeding |
-| Coupon invalid | Try alternatives or report |
+| Login required | Ask the user to log in manually, then continue only after they confirm. |
+| CAPTCHA | Stop and let the user handle it. |
+| Out of stock | Report and suggest alternatives. |
+| Price changed | Alert the user and re-confirm before cart changes. |
+| Coupon requires settlement page | Treat it as user-only and stop at cart. |
+| Selector does not work | Use visible page evidence; do not fabricate extracted fields. |
