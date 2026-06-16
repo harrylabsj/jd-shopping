@@ -1,7 +1,7 @@
 {
   "name": "jd-shopping",
-  "version": "2.0.1",
-  "description": "京东购物助手 - 帮用户搜索、比价、读评论、选规格、加购物车、整理购物车和优惠信息；用户自己登录，agent 不结算、不确认订单、不支付",
+  "version": "2.1.0",
+  "description": "JD.com shopping assistant. Input a JD product name or link; output self-operated/flagship trust checks, visible price, review risks, SKU recommendation, and cart-ready summary. Safe boundary: never logs in for the user, never submits orders, and never clicks checkout or payment.",
   "keywords": [
     "jd",
     "jingdong",

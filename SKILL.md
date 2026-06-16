@@ -1,9 +1,7 @@
 ---
 name: jd-shopping
-version: 2.0.1
-description: JD.com shopping agent for trust-first buying decisions and safe browser-assisted shopping. Use when the user wants to 买京东、查自营、看评论、比价、选规格、判断值不值得在京东买、比较京东和其他平台差异、加入购物车、整理购物车或优惠信息. The agent may search, compare, inspect reviews, select SKUs with confirmation, and prepare a cart in a user-owned logged-in browser session, but never logs in for the user and never clicks checkout settlement, final order submission, order confirmation, payment, bank, wallet, or payment-provider controls.
+description: "JD.com shopping assistant. Input a JD product name or link; output self-operated/flagship trust checks, visible price, review risks, SKU recommendation, and cart-ready summary. Safe boundary: never logs in for the user, never submits orders, and never clicks checkout or payment."
 ---
-
 # JD Shopping
 
 Help users shop on JD.com with trust-first buying judgment and optional browser automation up to a prepared cart. The skill should do the useful shopping work: search, compare, inspect reviews, verify seller signals, choose variants, prepare cart contents, and organize visible coupon/cart information.
@@ -171,3 +169,10 @@ Use this language:
 ```text
 我可以把商品和购物车准备好，但登录、去结算、确认订单和支付由你手动完成。最终到手价请你在结算前再核对一次。
 ```
+
+
+## P1 Safety Boundaries
+
+- Do not enter credentials, SMS codes, passwords, CAPTCHA, identity checks, addresses, or payment details for the user.
+- Do not submit orders, click checkout, click final confirmation, or initiate payment.
+- Use browser-visible or user-provided information only; final price, stock, delivery, coupons, and after-sales terms must be rechecked by the user before purchase.
