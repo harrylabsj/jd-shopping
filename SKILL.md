@@ -131,6 +131,17 @@ Do not say the order is submitted, order-ready, payment-ready, or final-price gu
 - Visible promo/coupon notes:
 - User-only next step:
 
+## Example Prompts
+
+Use these examples as behavior anchors:
+
+- `帮我在京东买一个 2TB 移动 SSD，预算 800，优先自营和售后，帮我比较 3 个选项。`
+- `这款空气炸锅京东自营贵 80，第三方便宜，帮我判断值不值得选自营。`
+- `我想买 iPhone 16 Pro 256G，帮我看京东自营、官方旗舰和第三方的差别，不要进入结算。`
+- `帮我把这个确认好的规格加入购物车；如果需要登录、结算或支付，你停下来让我自己操作。`
+- `这个商品券后价看起来很低，帮我判断是不是规格、店铺或售后条件不一样。`
+- `帮我整理购物车里这件商品的可见优惠和风险，但不要点去结算。`
+
 ## Quality Bar
 
 Do:
